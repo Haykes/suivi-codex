@@ -1,0 +1,12 @@
+parameters:
+    level: max
+    phpVersion: 80400
+    paths:
+        - src
+        - config
+        - tests
+        - public/index.php
+        - bin/console
+        - bin/export.php
+        - .php-cs-fixer.dist.php
+    tmpDir: var/phpstan

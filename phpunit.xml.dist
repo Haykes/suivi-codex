@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit bootstrap="vendor/autoload.php" colors="true" failOnWarning="true" failOnRisky="true" cacheDirectory="var/phpunit">
+    <php>
+        <server name="KERNEL_CLASS" value="App\Kernel"/>
+        <server name="APP_ENV" value="test"/>
+        <server name="APP_DEBUG" value="0"/>
+    </php>
+    <testsuites>
+        <testsuite name="Suivi Codex"><directory>tests</directory></testsuite>
+    </testsuites>
+</phpunit>

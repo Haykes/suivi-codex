@@ -1,0 +1,27 @@
+{
+  "devices": [
+    {
+      "id": "desktop",
+      "name": "PC bureau",
+      "active": true,
+      "threads": [
+        { "state": "live", "action": "command", "context": 92, "agents": 2, "age": 1 },
+        { "state": "live", "action": "file", "context": 46, "agents": 1, "age": 3 },
+        { "state": "done", "action": "search", "context": 68, "agents": 0, "age": 18 },
+        { "state": "done", "action": "analysis", "context": 31, "agents": 0, "age": 47 },
+        { "state": "idle", "action": "coordination", "context": 12, "agents": 0, "age": 112 },
+        { "state": "done", "action": "tool", "context": null, "agents": 0, "age": 190 }
+      ],
+      "activity": [
+        12, 26, 38, 19, 8, 2, 0, 9, 38, 72, 48, 103, 84, 66, 34, 21, 59, 96, 123, 79, 51, 104, 75, 32
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": "Portable",
+      "active": false,
+      "threads": [],
+      "activity": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "suivi-codex",
+  "private": true,
+  "scripts": {
+    "test": "node --test tools/export.test.mjs",
+    "test:app": "node tests/browser.mjs",
+    "test:html": "node tests/browser.mjs docs/index.html"
+  },
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.4",
+    "playwright-core": "1.66.1"
+  }
+}

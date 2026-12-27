@@ -1,0 +1,30 @@
+{
+    "name": "suivi-codex/dashboard",
+    "type": "project",
+    "description": "Tableau de suivi Codex local et démonstration statique avec Symfony et Twig.",
+    "require": {
+        "php": "^8.4",
+        "ext-ctype": "*",
+        "ext-iconv": "*",
+        "opis/json-schema": "^2.6",
+        "symfony/console": "7.4.*",
+        "symfony/framework-bundle": "7.4.*",
+        "symfony/twig-bundle": "7.4.*",
+        "twig/twig": "^3.21"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "php-code-archeology/php-code-archeology": "^1.8",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.5",
+        "symfony/browser-kit": "7.4.*",
+        "symfony/css-selector": "7.4.*"
+    },
+    "autoload": {"psr-4": {"App\\": "src/"}},
+    "autoload-dev": {"psr-4": {"App\\Tests\\": "tests/"}},
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false,
+        "platform": {"php": "8.4.0"}
+    }
+}

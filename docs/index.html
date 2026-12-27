@@ -1,0 +1,2009 @@
+
+
+
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+      <meta http-equiv="Content-Security-Policy" content="default-src &#039;none&#039;; script-src &#039;sha256-7zVFzyQ64oKbIl3kQGpuvwr3eQaJoqX8rz9K+gQDR4Y=&#039;; style-src &#039;sha256-o0AavxSvV18o6wsZsM6ai4VfsWt/jvg5eQtJfygX2/0=&#039;; style-src-attr &#039;unsafe-inline&#039;; img-src data:; connect-src &#039;none&#039;; object-src &#039;none&#039;; base-uri &#039;none&#039;; form-action &#039;none&#039;">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Consultez l’activité de Codex sur un exemple ou à partir d’un relevé local. Aucune inscription et aucun envoi automatique.">
+  <title>Suivi Codex · Tableau de bord</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2365efbf'/%3E%3Cpath d='M4 16h6l4-9 5 18 4-9h5' stroke='%23101c19' stroke-width='2.6' fill='none'/%3E%3C/svg%3E">
+      <style>:root {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --bar: #10151b;
+  --panel: #131920;
+  --subpanel: #1b222d;
+  --edge: #28313d;
+  --line: #232c37;
+  --text: #f2f6fb;
+  --sub: #a1aec0;
+  --quiet: #91a0b3;
+  --accent: #69e6c1;
+  --ink: #091f1a;
+  --lilac: #b8a2fb;
+  --amber: #fac575;
+  --blue: #8ebeff;
+  --red: #ff9c99;
+  --peach: #f4ab92;
+  --chart: #53d9b3;
+  --tip: #98fbd5;
+  --focus: #9ec8ff;
+  --hover: #1b232e;
+  --active: #293441;
+  --track: #303a47;
+  --mutedbtn: #172029;
+  --shade: 0 2px 6px #0000000e;
+  --round: 18px;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7f9;
+  --bar: #fff;
+  --panel: #fff;
+  --subpanel: #f0f3f6;
+  --edge: #dce3e9;
+  --line: #e6ebf0;
+  --text: #182331;
+  --sub: #4c5c71;
+  --quiet: #5b6b80;
+  --accent: #007457;
+  --ink: #fff;
+  --lilac: #7046bd;
+  --amber: #995506;
+  --blue: #2768bc;
+  --red: #ae3747;
+  --peach: #ac4723;
+  --chart: #169c7f;
+  --tip: #03694c;
+  --focus: #225eb1;
+  --hover: #f4f9fa;
+  --active: #fff;
+  --track: #e3eaf0;
+  --mutedbtn: #f5f8fa;
+  --shade: 0 3px 12px #25384905;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.48 "Segoe UI Variable Text",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0;
+  line-height: 1.35;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+svg.icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+  vertical-align: middle;
+}
+.skip,
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  z-index: 10;
+  clip-path: none;
+  top: 10px;
+  left: 8px;
+  padding: 10px;
+  background: var(--panel);
+  color: var(--text);
+  width: auto;
+  height: auto;
+}
+.frame {
+  width: min(calc(100% - 88px), 1176px);
+  margin: auto;
+}
+header {
+  background: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.row,
+.top,
+.toolbar,
+.hero-tools,
+.caption,
+.brand,
+.security-title,
+.state,
+.metric,
+.identity,
+.total,
+.axis,
+.readout,
+.point,
+footer span {
+  display: flex;
+  align-items: center;
+}
+.row,
+.top,
+.axis,
+.readout {
+  justify-content: space-between;
+  gap: 12px;
+}
+.top {
+  min-height: 76px;
+}
+.brand {
+  font-size: 21px;
+  font-weight: 630;
+  letter-spacing: -0.7px;
+  gap: 12px;
+}
+.brand b {
+  font-weight: 630;
+}
+.mark,
+.shield,
+.metric-icon,
+.action-icon,
+.chevron {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.mark {
+  height: 36px;
+  width: 36px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--ink);
+}
+.mark .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.2;
+}
+.toolbar,
+.hero-tools {
+  gap: 12px;
+}
+.primary,
+.square,
+.outlined,
+.ghost,
+.seg button,
+.text-btn {
+  font-size: 14px;
+  font-weight: 570;
+  min-height: 42px;
+}
+.primary,
+.square,
+.outlined,
+.ghost {
+  border-radius: 11px;
+}
+.primary,
+.outlined,
+.ghost {
+  padding: 9px 16px;
+}
+.primary {
+  color: var(--ink);
+  background: var(--accent);
+  font-weight: 650;
+}
+.primary:hover {
+  background: color-mix(in srgb, var(--accent) 84%, var(--text));
+}
+.ghost,
+.square {
+  color: var(--sub);
+}
+.square {
+  width: 42px;
+  flex-shrink: 0;
+}
+.ghost {
+  padding-inline: 10px;
+}
+.square:hover,
+.ghost:hover {
+  color: var(--text);
+  background: var(--subpanel);
+}
+.outlined {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+.outlined:not(:disabled):hover {
+  background: var(--hover);
+  border-color: var(--quiet);
+}
+.hero {
+  margin: 36px 0 26px;
+  flex-wrap: wrap;
+}
+h1 {
+  font-size: clamp(28px, 2.4vw, 36px);
+  font-weight: 640;
+  letter-spacing: -1.25px;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 630;
+  letter-spacing: -0.48px;
+  line-height: 1.33;
+}
+h3 {
+  font-size: 16px;
+  font-weight: 610;
+  line-height: 1.4;
+}
+.caption {
+  margin-top: 8px;
+  gap: 9px;
+  color: var(--sub);
+  font-size: 14px;
+}
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.caption .dot {
+  color: var(--lilac);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lilac) 10%, transparent);
+  margin: 0 3px;
+}
+.seg {
+  display: flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--bg) 40%, var(--subpanel));
+  padding: 4px;
+  gap: 2px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+}
+.seg button {
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.seg button:hover {
+  color: var(--text);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--active);
+  box-shadow:
+    0 1px 3px #0002,
+    inset 0 0 0 1px var(--track);
+  color: var(--text);
+}
+.seg.small {
+  border-radius: 10px;
+  padding: 3px;
+  background: var(--bg);
+  border-color: var(--line);
+}
+.seg.small button {
+  min-height: 30px;
+  font-size: 13px;
+  font-weight: 540;
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+.panel {
+  border-radius: var(--round);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shade);
+  min-width: 0;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-block: 24px;
+}
+.metric {
+  padding: 0 clamp(16px, 2.6vw, 36px);
+  gap: 16px;
+}
+.metric + .metric {
+  border-left: 1px solid var(--edge);
+}
+.mint {
+  --tone: var(--accent);
+}
+.purple {
+  --tone: var(--lilac);
+}
+.amber {
+  --tone: var(--amber);
+}
+.blue {
+  --tone: var(--blue);
+}
+.peach {
+  --tone: var(--peach);
+}
+.red {
+  --tone: var(--red);
+}
+.muted {
+  --tone: var(--sub);
+}
+.metric-icon,
+.action-icon,
+.shield {
+  background: color-mix(in srgb, var(--tone, var(--accent)) 11%, var(--panel));
+  color: var(--tone, var(--accent));
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+}
+.metric-icon .icon {
+  height: 23px;
+  width: 23px;
+}
+.metric p {
+  color: var(--sub);
+  font-weight: 500;
+  font-size: 14px;
+}
+.metric strong,
+.total strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  font-weight: 620;
+  margin-top: 3px;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(355px, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+.list-head {
+  padding: 20px 24px;
+  flex-wrap: wrap;
+}
+.counter {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 22px;
+  font-size: 12px;
+  color: var(--sub);
+  border-radius: 7px;
+  min-width: 23px;
+  padding: 0 6px;
+  background: var(--subpanel);
+  text-align: center;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(100px, 0.92fr) minmax(106px, 1fr) 16px;
+  padding: 0 24px;
+  gap: 15px;
+  align-items: center;
+}
+.labels {
+  border-block: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 570;
+  letter-spacing: 0.25px;
+  min-height: 39px;
+  background: color-mix(in srgb, var(--bg) 35%, var(--panel));
+  color: var(--quiet);
+}
+.thread {
+  width: 100%;
+  text-align: left;
+  min-height: 76px;
+  padding-block: 13px;
+}
+.thread + .thread {
+  border-top: 1px solid var(--line);
+}
+.thread:last-child {
+  border-radius: 0 0 var(--round) var(--round);
+}
+.thread:hover {
+  background: var(--hover);
+}
+.thread:hover .chevron {
+  color: var(--accent);
+}
+.identity {
+  gap: 13px;
+  min-width: 0;
+}
+.action-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.descr {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.descr strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+.sub {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.state {
+  color: var(--tone);
+  gap: 6px;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 560;
+  background: color-mix(in srgb, var(--tone) 9%, transparent);
+  padding: 5px 9px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.state .dot {
+  width: 6px;
+  height: 6px;
+}
+.context {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13px;
+  font-weight: 580;
+}
+.pct {
+  min-width: 39px;
+  text-align: right;
+  color: var(--tone);
+}
+.track {
+  display: block;
+  flex: 1;
+  min-width: 24px;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--track);
+}
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--tone);
+}
+.muted .track > span {
+  opacity: 0.75;
+}
+.no-measure {
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 450;
+}
+.chevron {
+  color: var(--quiet);
+}
+.chevron .icon {
+  width: min(100%, 16px);
+}
+.empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: var(--sub);
+}
+#pager {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--sub);
+}
+aside {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.activity,
+.privacy-box {
+  padding: 22px 24px;
+}
+.chart-head {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.chart-head .small button {
+  padding-inline: 8px;
+  min-width: 37px;
+}
+.total {
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 21px;
+  align-items: baseline;
+  color: var(--sub);
+  font-size: 14px;
+}
+.total strong {
+  font-size: 32px;
+  color: var(--text);
+}
+#chart {
+  display: flex;
+  align-items: stretch;
+  margin-top: 24px;
+  height: 132px;
+  background: repeating-linear-gradient(to top, var(--edge) 0 1px, transparent 1px 25%);
+  border-top: 1px solid var(--line);
+}
+.bar {
+  position: relative;
+  flex: 1;
+  align-items: flex-end;
+  min-width: 0;
+  outline-offset: 1px;
+}
+.bar > span {
+  display: block;
+  border-radius: 4px 4px 1px 1px;
+  width: min(70%, 30px);
+  min-height: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--chart),
+    color-mix(in srgb, var(--chart) 53%, var(--panel))
+  );
+}
+.bar .zero {
+  background: var(--track);
+}
+.bar.highlight span:not(.zero) {
+  background: var(--tip);
+}
+.axis {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 8px;
+}
+.readout {
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  padding-top: 15px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.readout strong {
+  font-weight: 580;
+  color: var(--text);
+}
+.security-title {
+  gap: 12px;
+}
+.shield {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.shield .icon {
+  width: 20px;
+  height: 20px;
+}
+.privacy-box p,
+.dialog-body p,
+.rest p {
+  color: var(--sub);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.privacy-box p {
+  margin: 13px 0 9px;
+}
+.text-btn {
+  color: var(--accent);
+  gap: 6px;
+  min-height: 31px;
+}
+.text-btn:hover,
+footer button:hover {
+  text-decoration: underline;
+}
+.text-btn .icon {
+  width: 16px;
+}
+footer {
+  padding: 23px 1px 30px;
+  color: var(--quiet);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+footer span {
+  gap: 7px;
+}
+footer button {
+  min-height: 34px;
+}
+footer .icon {
+  width: 15px;
+  height: 15px;
+}
+.rest {
+  text-align: center;
+  padding: 80px 20px;
+}
+.rest h2 {
+  margin: 16px 0 7px;
+  font-size: 23px;
+}
+.rest .metric-icon {
+  margin: auto;
+}
+.rest button {
+  margin-top: 22px;
+}
+dialog {
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  width: min(488px, calc(100% - 24px));
+  max-width: none;
+  max-height: 90dvh;
+  box-shadow: 0 26px 90px #0004;
+}
+dialog::backdrop {
+  background: #03070eb8;
+  backdrop-filter: blur(4px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.modal-head {
+  padding: 16px 18px 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-head h2 {
+  font-size: 21px;
+}
+.dialog-body {
+  display: grid;
+  gap: 20px;
+  padding: 22px 24px 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.point {
+  align-items: flex-start;
+  gap: 14px;
+}
+.point .icon {
+  color: var(--accent);
+  margin-top: 3px;
+}
+.point p {
+  margin-top: 4px;
+  font-size: 14px;
+}
+#drop-zone {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  border: 1px dashed var(--quiet);
+  border-radius: 14px;
+  padding: 22px 8px;
+  background: var(--bg);
+  text-align: center;
+}
+#drop-zone.drag {
+  border-color: var(--accent);
+  background: var(--subpanel);
+}
+#drop-zone .icon {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+#drop-zone span {
+  color: var(--sub);
+  font-size: 13px;
+}
+#drop-zone button {
+  margin-top: 10px;
+}
+details {
+  border-top: 1px solid var(--edge);
+  padding-top: 16px;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+details p {
+  margin-top: 12px;
+}
+code {
+  display: block;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: 12px;
+  margin: 12px 0;
+}
+#import-error {
+  color: var(--red);
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+  padding: 12px 0;
+}
+dl > div + div {
+  border-top: 1px solid var(--line);
+}
+dt {
+  color: var(--sub);
+}
+dd {
+  text-align: right;
+  font-weight: 600;
+}
+.hint {
+  background: var(--subpanel);
+  border-radius: 12px;
+  padding: 14px;
+}
+@media (max-width: 1130px) {
+  .frame {
+    width: calc(100% - 48px);
+  }
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+  }
+  .activity,
+  .privacy-box {
+    padding: 18px;
+  }
+  .chart-head .small button {
+    padding-inline: 6px;
+    min-width: 32px;
+  }
+  .chart-head h2 {
+    font-size: 17px;
+  }
+  .grid {
+    padding-inline: 18px;
+    gap: 11px;
+  }
+  .identity {
+    gap: 10px;
+  }
+  .metric {
+    padding-inline: 20px;
+    gap: 12px;
+  }
+  .list-head {
+    padding-inline: 18px;
+  }
+  .metric strong {
+    font-size: 26px;
+  }
+}
+@media (max-width: 980px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .metric {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding-inline: 16px;
+  }
+  .metric-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+  .metric-icon .icon {
+    width: 19px;
+    height: 19px;
+  }
+  .summary {
+    padding-block: 18px;
+  }
+  .hero {
+    margin: 26px 0 20px;
+  }
+}
+@media (max-width: 740px) {
+  .frame {
+    width: calc(100% - 32px);
+  }
+  .top {
+    min-height: 66px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 18px;
+  }
+  .mark {
+    width: 31px;
+    height: 31px;
+    border-radius: 9px;
+  }
+  .mark .icon {
+    width: 21px;
+  }
+  .toolbar {
+    gap: 4px;
+  }
+  .toolbar .ghost span,
+  .long {
+    display: none;
+  }
+  .toolbar .ghost,
+  .toolbar .square {
+    width: 38px;
+    min-height: 40px;
+    padding: 0;
+  }
+  .toolbar .primary {
+    padding: 10px 12px;
+    min-height: 39px;
+    margin-left: 4px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .hero {
+    gap: 18px;
+  }
+  .hero-tools {
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+  .seg button,
+  .hero-tools .outlined {
+    font-size: 13px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+  }
+  .metric {
+    flex-direction: row;
+    align-items: center;
+    padding: 15px 14px;
+    gap: 11px;
+  }
+  .metric:nth-child(odd) {
+    border-left: 0;
+  }
+  .metric:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .metric p {
+    font-size: 13px;
+  }
+  .metric strong {
+    font-size: 23px;
+  }
+  .dashboard {
+    margin-top: 14px;
+    gap: 14px;
+  }
+  .list-head {
+    padding: 16px;
+  }
+  .list-head h2 {
+    width: 100%;
+  }
+  h2 {
+    font-size: 18px;
+  }
+  .grid {
+    padding-inline: 15px;
+    grid-template-columns: minmax(0, 1fr) 105px 92px 14px;
+  }
+  aside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  footer {
+    padding: 18px 0 24px;
+    gap: 5px !important;
+  }
+}
+@media (max-width: 560px) {
+  .labels {
+    display: none;
+  }
+  .thread {
+    grid-template-columns: minmax(0, 1fr) auto 13px;
+    grid-template-rows: auto auto;
+    gap: 7px 10px;
+    min-height: 86px;
+    padding: 14px 15px;
+  }
+  .thread:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .identity {
+    grid-area: 1/1/3/2;
+  }
+  .descr strong {
+    font-size: 14px;
+  }
+  .sub {
+    font-size: 12px;
+  }
+  .action-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .action-icon .icon {
+    width: 16px;
+  }
+  .state-cell {
+    justify-self: end;
+  }
+  .state {
+    padding: 3px 7px;
+    font-size: 11.5px;
+  }
+  .chevron {
+    grid-area: 1/3/3/4;
+  }
+  .chevron .icon {
+    width: 13px;
+  }
+  .context {
+    grid-area: 2/2;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .track {
+    width: 40px;
+  }
+  .pct {
+    min-width: 33px;
+  }
+  .no-measure {
+    font-size: 11px;
+  }
+  .seg.small button {
+    padding-inline: 9px;
+  }
+  .list-head .seg {
+    width: 100%;
+  }
+  .list-head .seg button {
+    flex: 1;
+  }
+  .modal-head {
+    padding: 12px 12px 12px 17px;
+  }
+  .dialog-body {
+    padding: 17px;
+    gap: 16px;
+  }
+  .dialog-body .outlined,
+  #pager .outlined {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  #pager {
+    padding-inline: 12px;
+  }
+  .rest {
+    padding-block: 50px;
+  }
+  .rest .metric-icon {
+    display: grid;
+  }
+}
+@media (max-width: 420px) {
+  .metric {
+    gap: 7px;
+    padding: 13px 9px;
+  }
+  .metric-icon {
+    width: 29px;
+    height: 31px;
+  }
+  .metric-icon .icon {
+    width: 17px;
+    height: 17px;
+  }
+  .metric p {
+    font-size: 12px;
+  }
+  .seg button,
+  .hero-tools .outlined {
+    padding-inline: 8px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .hero-tools .icon {
+    width: 15px;
+  }
+  .hero-tools {
+    gap: 5px;
+  }
+  .total {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .brand {
+    font-size: 16px;
+    letter-spacing: -0.55px;
+    gap: 5px;
+  }
+  .toolbar .primary {
+    padding: 9px;
+    margin: 0;
+  }
+  .toolbar .primary .icon,
+  .metric-icon,
+  .action-icon,
+  .hero-tools .icon,
+  .chevron {
+    display: none;
+  }
+  .hero-tools .outlined {
+    min-height: 40px;
+  }
+  .grid.thread {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-inline: 12px;
+  }
+  .metric {
+    padding-inline: 15px;
+  }
+  .seg.small button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .chart-head {
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+  </head>
+<body>
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+<symbol id="i-Activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol id="i-Monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="i-Laptop" viewBox="0 0 24 24"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></symbol>
+<symbol id="i-Eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-EyeOff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+<symbol id="i-Sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-Moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+<symbol id="i-ShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-Shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+<symbol id="i-CloudOff" viewBox="0 0 24 24"><path d="M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057"/><path d="M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78"/><path d="m2 2 20 20"/></symbol>
+<symbol id="i-Pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol id="i-Play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol id="i-Download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-Upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+<symbol id="i-FileUp" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol>
+<symbol id="i-Bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+<symbol id="i-MessagesSquare" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+<symbol id="i-ChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-ChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-ArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-TriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-ChartNoAxesColumn" viewBox="0 0 24 24"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></symbol>
+<symbol id="i-ChartColumn" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+<symbol id="i-FileCode2" viewBox="0 0 24 24"><path d="M4 12.15V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2h-3.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m5 16-3 3 3 3"/><path d="m9 22 3-3-3-3"/></symbol>
+<symbol id="i-Terminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol>
+<symbol id="i-Search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-Network" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol>
+<symbol id="i-Wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="i-Check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-CircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-Clock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol>
+<symbol id="i-Brain" viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></symbol>
+<symbol id="i-Image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-MessageCircle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-LockKeyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+<symbol id="i-X" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-ArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+<symbol id="i-RotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-MonitorOff" viewBox="0 0 24 24"><path d="M12 17v4"/><path d="M17 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 1.184-1.826"/><path d="m2 2 20 20"/><path d="M8 21h8"/><path d="M8.656 3H20a2 2 0 0 1 2 2v10a2 2 0 0 1-.293 1.042"/></symbol>
+<symbol id="i-Info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-CircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-Zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></symbol>
+<symbol id="i-ChartSpline" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></symbol>
+<symbol id="i-CornerDownRight" viewBox="0 0 24 24"><path d="m15 10 5 5-5 5"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
+<symbol id="i-CircleDashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol>
+<symbol id="i-Radio" viewBox="0 0 24 24"><path d="M16.247 7.761a6 6 0 0 1 0 8.478"/><path d="M19.075 4.933a10 10 0 0 1 0 14.134"/><path d="M4.925 19.067a10 10 0 0 1 0-14.134"/><path d="M7.753 16.239a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-Gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+<symbol id="i-Box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+<symbol id="i-CircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+<symbol id="i-Layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol id="i-WifiOff" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+<symbol id="i-MousePointerClick" viewBox="0 0 24 24"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></symbol>
+<symbol id="i-FolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-ShieldOff" viewBox="0 0 24 24"><path d="m2 2 20 20"/><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"/><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"/></symbol>
+<symbol id="i-HardDrive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol>
+<symbol id="i-Cpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+<symbol id="i-BadgeCheck" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+<a class="skip" href="#main">Aller au tableau</a>
+<div id="suivi-app" data-demo="&#x7B;&quot;devices&quot;&#x3A;&#x5B;&#x7B;&quot;id&quot;&#x3A;&quot;desktop&quot;,&quot;name&quot;&#x3A;&quot;PC&#x20;bureau&quot;,&quot;active&quot;&#x3A;true,&quot;threads&quot;&#x3A;&#x5B;&#x7B;&quot;state&quot;&#x3A;&quot;live&quot;,&quot;action&quot;&#x3A;&quot;command&quot;,&quot;context&quot;&#x3A;92,&quot;agents&quot;&#x3A;2,&quot;age&quot;&#x3A;1&#x7D;,&#x7B;&quot;state&quot;&#x3A;&quot;live&quot;,&quot;action&quot;&#x3A;&quot;file&quot;,&quot;context&quot;&#x3A;46,&quot;agents&quot;&#x3A;1,&quot;age&quot;&#x3A;3&#x7D;,&#x7B;&quot;state&quot;&#x3A;&quot;done&quot;,&quot;action&quot;&#x3A;&quot;search&quot;,&quot;context&quot;&#x3A;68,&quot;agents&quot;&#x3A;0,&quot;age&quot;&#x3A;18&#x7D;,&#x7B;&quot;state&quot;&#x3A;&quot;done&quot;,&quot;action&quot;&#x3A;&quot;analysis&quot;,&quot;context&quot;&#x3A;31,&quot;agents&quot;&#x3A;0,&quot;age&quot;&#x3A;47&#x7D;,&#x7B;&quot;state&quot;&#x3A;&quot;idle&quot;,&quot;action&quot;&#x3A;&quot;coordination&quot;,&quot;context&quot;&#x3A;12,&quot;agents&quot;&#x3A;0,&quot;age&quot;&#x3A;112&#x7D;,&#x7B;&quot;state&quot;&#x3A;&quot;done&quot;,&quot;action&quot;&#x3A;&quot;tool&quot;,&quot;context&quot;&#x3A;null,&quot;agents&quot;&#x3A;0,&quot;age&quot;&#x3A;190&#x7D;&#x5D;,&quot;activity&quot;&#x3A;&#x5B;12,26,38,19,8,2,0,9,38,72,48,103,84,66,34,21,59,96,123,79,51,104,75,32&#x5D;&#x7D;,&#x7B;&quot;id&quot;&#x3A;&quot;laptop&quot;,&quot;name&quot;&#x3A;&quot;Portable&quot;,&quot;active&quot;&#x3A;false,&quot;threads&quot;&#x3A;&#x5B;&#x5D;,&quot;activity&quot;&#x3A;&#x5B;0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0&#x5D;&#x7D;&#x5D;&#x7D;">
+  <header>
+    <div class="frame top">
+      <div class="brand"><span class="mark">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Activity"/></svg>
+</span><span>Suivi <b>Codex</b></span></div>
+      <div class="toolbar">
+        <button id="theme" class="square" aria-label="Passer au thème clair" title="Changer de thème">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Sun"/></svg>
+
+        </button>
+        <button id="privacy" class="ghost" aria-label="Confidentialité">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ShieldCheck"/></svg>
+<span>Confidentialité</span>
+        </button>
+        <button class="primary" id="open-import" aria-label="Importer un relevé">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Upload"/></svg>
+<span>Importer<span class="long"> un relevé</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="frame" id="main">
+    <noscript>Activez JavaScript dans ce navigateur pour afficher le tableau interactif.</noscript>
+    <div class="hero row">
+      <div>
+        <h1>Activité de Codex</h1>
+        <div class="caption"><span class="dot"></span><span id="source-name">Démonstration · Données fictives</span></div>
+      </div>
+      <div class="hero-tools">
+        <div id="devices" class="seg" role="group" aria-label="Ordinateur de démonstration">
+                  <button id="desktop" aria-pressed="true">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Monitor"/></svg>
+PC bureau
+          </button>
+                  <button id="laptop" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Laptop"/></svg>
+Portable
+          </button>
+                </div>
+        <button class="outlined" id="reset-import" hidden>  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-RotateCcw"/></svg>
+Retour à la démo</button>
+        <button id="pause" class="outlined" aria-pressed="false">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-EyeOff"/></svg>
+Masquer</button>
+      </div>
+    </div>
+    <div id="announce" class="sr" role="status" aria-live="polite"></div>
+    <div id="content">
+      <section class="summary panel" aria-label="Synthèse">
+                          <div class="metric mint">
+            <div class="metric-icon">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-MessagesSquare"/></svg>
+</div>
+            <div>
+              <p>Fils actifs</p>
+              <strong id="metric-live">—</strong>
+            </div>
+          </div>
+                  <div class="metric purple">
+            <div class="metric-icon">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Bot"/></svg>
+</div>
+            <div>
+              <p>Sous-agents</p>
+              <strong id="metric-agents">—</strong>
+            </div>
+          </div>
+                  <div class="metric amber">
+            <div class="metric-icon">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-TriangleAlert"/></svg>
+</div>
+            <div>
+              <p>À vérifier</p>
+              <strong id="metric-checks">—</strong>
+            </div>
+          </div>
+                  <div class="metric blue">
+            <div class="metric-icon">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Zap"/></svg>
+</div>
+            <div>
+              <p>Actions sur 24 h</p>
+              <strong id="metric-actions">—</strong>
+            </div>
+          </div>
+              </section>
+      <div class="dashboard">
+        <section class="panel conversations" aria-labelledby="thread-title">
+          <div class="list-head row">
+            <h2 id="thread-title">Conversations <span class="counter" id="count"></span></h2>
+            <div id="filters" class="seg small" role="group" aria-label="Filtrer les conversations">
+              <button data-filter="all" aria-pressed="true">Toutes</button>
+              <button data-filter="live" aria-pressed="false">En cours</button>
+              <button data-filter="checks" aria-pressed="false">À vérifier</button>
+            </div>
+          </div>
+          <div class="labels grid">
+            <span>Conversation</span>
+            <span>État</span>
+            <span>Contexte</span>
+            <span class="sr">Détails</span>
+          </div>
+          <div id="threads"></div>
+          <div id="pager" class="row" hidden>
+            <button id="prev" class="outlined">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ArrowLeft"/></svg>
+Précédent</button>
+            <span id="page-count"></span>
+            <button id="next" class="outlined">Suivant  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ArrowRight"/></svg>
+</button>
+          </div>
+        </section>
+        <aside>
+          <section class="panel activity" aria-labelledby="activity-title">
+            <div class="row chart-head">
+              <h2 id="activity-title">Activité des outils</h2>
+              <div id="ranges" class="seg small" role="group" aria-label="Durée du graphique">
+                                  <button data-hours="6" aria-pressed="false">6 h</button>
+                                  <button data-hours="12" aria-pressed="false">12 h</button>
+                                  <button data-hours="24" aria-pressed="true">24 h</button>
+                              </div>
+            </div>
+            <div class="total"><strong id="volume"></strong><span id="unit">actions</span></div>
+            <div id="chart" role="group" aria-label="Actions par heure"></div>
+            <div class="axis"><span id="oldest"></span><span id="middle"></span><span>Relevé</span></div>
+            <div class="readout"><span id="interval"></span><strong id="amount"></strong></div>
+          </section>
+          <section class="panel privacy-box" aria-labelledby="security-title">
+            <div class="security-title"><span class="shield">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ShieldCheck"/></svg>
+</span><h2 id="security-title">Lecture locale</h2></div>
+            <p id="security-message">Les données de la démo sont fictives. Aucun relevé n’est envoyé automatiquement.</p>
+            <button class="text-btn" id="data-details">Voir les données utilisées   <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ChevronRight"/></svg>
+</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <section class="rest panel" id="rest" hidden>
+      <div class="metric-icon" id="rest-icon"></div>
+      <h2 id="rest-title"></h2>
+      <p id="rest-note"></p>
+      <button class="primary" id="resume"></button>
+    </section>
+    <footer class="row"><span>  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-LockKeyhole"/></svg>
+Lecture seule · Sans compte</span>
+      <button id="guide">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-CircleHelp"/></svg>
+Comment utiliser mon relevé ?</button>
+    </footer>
+  </main>
+  <dialog id="privacy-dialog" aria-labelledby="privacy-title">
+      <div class="modal-head row">
+    <h2 id="privacy-title">Confidentialité</h2>
+    <button class="square" data-close aria-label="Fermer">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-X"/></svg>
+</button>
+  </div>
+
+    <div class="dialog-body">
+        <div class="point">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Monitor"/></svg>
+
+    <div>
+      <h3>Dans le navigateur</h3>
+      <p>Le fichier sélectionné est lu en mémoire. Cette page ne le téléverse pas et ne conserve aucune copie après rechargement.</p>
+    </div>
+  </div>
+
+        <div class="point">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ChartColumn"/></svg>
+
+    <div>
+      <h3>Ce que contient le relevé</h3>
+      <p>États, catégories d’actions, nombre de sous-agents, ancienneté, contexte si disponible et totaux horaires. Ces informations peuvent révéler un rythme de travail.</p>
+    </div>
+  </div>
+
+        <div class="point">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-LockKeyhole"/></svg>
+
+    <div>
+      <h3>Ce qui reste sur le PC</h3>
+      <p>Titres, messages, projets, fichiers et commandes sont exclus du format. Masquer le tableau cache les valeurs à l’écran sans les effacer de la mémoire.</p>
+    </div>
+  </div>
+
+        <div class="point">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-HardDrive"/></svg>
+
+    <div>
+      <h3>Après consultation</h3>
+      <p>Revenez à la démo pour retirer le relevé. Le fichier d’origine reste sur votre disque. Gardez-le privé.</p>
+    </div>
+  </div>
+
+      <button class="outlined wide" data-close>Fermer</button>
+    </div>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="modal-head row">
+    <h2 id="import-title">Importer un relevé</h2>
+    <button class="square" data-close aria-label="Fermer">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-X"/></svg>
+</button>
+  </div>
+
+    <div class="dialog-body">
+      <p>Choisissez un instantané au format <b>.suivi.json</b>. La lecture se fait sur cet appareil, sans connexion au PC d’origine.</p>
+      <div id="drop-zone">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-FileUp"/></svg>
+
+        <strong>Déposez un fichier ici</strong>
+        <span>JSON · 256 Kio maximum</span>
+        <button class="primary" id="choose">Choisir un fichier</button>
+        <input hidden type="file" id="upload" accept=".json,application/json" aria-label="Ouvrir un relevé JSON">
+      </div>
+      <p id="import-error" role="alert" hidden></p>
+      <button class="text-btn" id="example">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-Download"/></svg>
+Télécharger un exemple fictif</button>
+      <details id="how">
+        <summary>Créer mon relevé sur Windows</summary>
+        <p>Avec les sources du projet et Node.js 24.2 ou ultérieur, ouvrez PowerShell à la racine du dossier et lancez cette commande une fois.</p>
+        <code>node tools/export.mjs --export "$env:TEMP\tableau.suivi.json"</code>
+        <p>Sélectionnez ensuite le fichier dans <b>%TEMP%</b>. Le relevé n’est pas synchronisé. Créez un nouveau fichier pour actualiser les valeurs.</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+      <div class="modal-head row">
+    <h2 id="detail-title">Conversation</h2>
+    <button class="square" data-close aria-label="Fermer">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-X"/></svg>
+</button>
+  </div>
+
+    <div class="dialog-body">
+      <dl id="detail-list"></dl>
+      <p class="hint" id="detail-note"></p>
+      <div class="row">
+        <button id="detail-prev" class="outlined">  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ArrowLeft"/></svg>
+Précédente</button>
+        <button id="detail-next" class="outlined">Suivante  <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ArrowRight"/></svg>
+</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+  <script>(() => {
+  "use strict";
+
+  const byId = (id) => document.getElementById(id);
+  const all = (selector) => Array.from(document.querySelectorAll(selector));
+  const demo = JSON.parse(byId("suivi-app").dataset.demo);
+  const format = (n) => n.toLocaleString("fr-FR");
+  const label = (n, singular, plural) => format(n) + " " + (n > 1 ? plural : singular);
+
+  const states = {
+    live: ["En cours", "mint"],
+    done: ["Terminée", "muted"],
+    idle: ["En attente", "purple"],
+    error: ["Erreur", "red"],
+    stop: ["Interrompue", "amber"],
+    quiet: ["Sans signal", "amber"],
+  };
+  const actions = {
+    analysis: ["Analyse", "Brain"],
+    command: ["Exécution de commandes", "Terminal"],
+    file: ["Modification de fichiers", "FileCode2"],
+    search: ["Recherche web", "Search"],
+    tool: ["Utilisation d’un outil", "Wrench"],
+    coordination: ["Coordination des agents", "Network"],
+    image: ["Examen d’une image", "Image"],
+    generate: ["Création d’une image", "Image"],
+    response: ["Rédaction", "MessageCircle"],
+    start: ["Démarrage", "Play"],
+    compact: ["Synthèse du contexte", "Layers"],
+    work: ["Traitement", "Box"],
+  };
+  const iconColors = ["mint", "purple", "blue", "peach", "purple", "blue"];
+  const pageSize = 6;
+  const maxFileBytes = 256 * 1024;
+  const emptyMessages = {
+    all: "Ce relevé ne contient aucune conversation.",
+    live: "Aucune conversation en cours.",
+    checks: "Aucune conversation à vérifier.",
+  };
+
+  let imported = null;
+  let device = demo.devices[0];
+  let masked = false;
+  let hours = 24;
+  let currentFilter = "all";
+  let page = 0;
+  let selectedIndex = 0;
+  let filteredThreads = [];
+  let fileJob = 0;
+
+  function integerInRange(value, max) {
+    return Number.isInteger(value) && value >= 0 && value <= max;
+  }
+
+  // Reject extra fields, even when all required fields are valid.
+  function hasExactKeys(value, keys) {
+    return (
+      value !== null &&
+      typeof value === "object" &&
+      !Array.isArray(value) &&
+      Object.keys(value).length === keys.length &&
+      keys.every((key) => Object.hasOwn(value, key))
+    );
+  }
+
+  function isValidThread(thread) {
+    return (
+      hasExactKeys(thread, ["state", "action", "context", "agents", "age"]) &&
+      typeof thread.state === "string" &&
+      Object.hasOwn(states, thread.state) &&
+      typeof thread.action === "string" &&
+      Object.hasOwn(actions, thread.action) &&
+      (thread.context === null || integerInRange(thread.context, 100)) &&
+      integerInRange(thread.agents, 999) &&
+      integerInRange(thread.age, 525_600)
+    );
+  }
+
+  function isValidSummary(summary) {
+    return (
+      hasExactKeys(summary, ["version", "threads", "activity"]) &&
+      summary.version === 1 &&
+      Array.isArray(summary.threads) &&
+      summary.threads.length <= 220 &&
+      summary.threads.every(isValidThread) &&
+      Array.isArray(summary.activity) &&
+      summary.activity.length === 24 &&
+      summary.activity.every((count) => integerInRange(count, 1_000_000))
+    );
+  }
+
+  function tag(name, className, text) {
+    const node = document.createElement(name);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function icon(id) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", "#i-" + id);
+    svg.append(use);
+    return svg;
+  }
+
+  function press(button, on) {
+    button.setAttribute("aria-pressed", String(on));
+  }
+
+  function announce(message) {
+    byId("announce").textContent = message;
+  }
+
+  function total(nums) {
+    return nums.reduce((sum, n) => sum + n, 0);
+  }
+
+  function age(minutes) {
+    if (minutes === 0) return "Moins d’une minute";
+    if (minutes < 60) return minutes + " min";
+    if (minutes < 1440) return Math.floor(minutes / 60) + " h " + String(minutes % 60).padStart(2, "0");
+    return label(Math.floor(minutes / 1440), "jour", "jours");
+  }
+
+  function title(index) {
+    return "Conversation " + String(index + 1).padStart(2, "0");
+  }
+
+  function warningFor({ state, context }) {
+    if (state === "error")
+      return "Le dernier tour comporte une erreur. Consultez le fil dans Codex pour en comprendre la cause.";
+    if (state === "quiet" || state === "stop")
+      return "Le suivi de ce fil a été interrompu ou n’a plus de signal récent. Vérifiez son état dans Codex.";
+    if (state === "live" && context >= 90)
+      return "Le contexte estimé est presque plein. Pensez à résumer le fil avant de poursuivre.";
+    if (state === "live" && context >= 80)
+      return "Ce fil approche de sa limite de contexte. Gardez une trace des décisions importantes.";
+    return "";
+  }
+
+  const visibleSource = () => imported || device;
+
+  function clearDetails() {
+    byId("detail-title").textContent = "Conversation";
+    byId("detail-list").replaceChildren();
+    byId("detail-note").textContent = "";
+  }
+
+  function showDetails(index) {
+    const row = filteredThreads[index];
+    if (!row) return;
+    selectedIndex = index;
+    const { thread, sourceIndex } = row;
+    byId("detail-title").textContent = title(sourceIndex);
+    const entries = [
+      ["État au relevé", states[thread.state][0]],
+      ["Dernière action", actions[thread.action][0]],
+      ["Ancienneté du signal", age(thread.age)],
+      ["Sous-agents (terminés inclus)", format(thread.agents)],
+      ["Contexte estimé", thread.context === null ? "Indisponible" : thread.context + " %"],
+    ];
+    byId("detail-list").replaceChildren(
+      ...entries.map(([key, value]) => {
+        const line = tag("div");
+        line.append(tag("dt", "", key), tag("dd", "", value));
+        return line;
+      }),
+    );
+    byId("detail-note").textContent =
+      warningFor(thread) || "État au moment du relevé. Les messages, titres et commandes ne sont pas inclus.";
+    byId("detail-prev").disabled = index === 0;
+    byId("detail-next").disabled = index === filteredThreads.length - 1;
+    const dialog = byId("detail-dialog");
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function threadButton({ thread, sourceIndex }, filteredIndex) {
+    const [actionName, actionIcon] = actions[thread.action];
+    const [stateName, stateColor] = states[thread.state];
+    const warning = warningFor(thread);
+    const name = title(sourceIndex);
+    const button = tag("button", "grid thread");
+    const identity = tag("span", "identity");
+    const image = tag("span", "action-icon " + iconColors[sourceIndex % iconColors.length]);
+    image.append(icon(actionIcon));
+    const lines = tag("span", "descr");
+    lines.append(tag("strong", "", name), tag("span", "sub", actionName));
+    identity.append(image, lines);
+
+    const state = tag("span", "state " + stateColor);
+    state.append(tag("span", "dot"), stateName);
+    const cell = tag("span", "state-cell");
+    cell.append(state);
+
+    const contextColor = warning ? "amber" : thread.state === "live" ? "mint" : "muted";
+    const context = tag("span", "context " + contextColor);
+    if (thread.context === null) {
+      context.append(tag("span", "no-measure", "Indisponible"));
+    } else {
+      const track = tag("span", "track");
+      const fill = tag("span");
+      fill.style.width = thread.context + "%";
+      track.append(fill);
+      context.append(track, tag("span", "pct", thread.context + " %"));
+    }
+
+    const arrow = tag("span", "chevron");
+    arrow.append(icon("ChevronRight"));
+    button.append(identity, cell, context, arrow);
+    button.onclick = () => showDetails(filteredIndex);
+    const description =
+      thread.context === null ? "Contexte indisponible" : "Contexte estimé à " + thread.context + " %";
+    button.setAttribute(
+      "aria-label",
+      [name, stateName, actionName, description, warning ? "À vérifier" : ""]
+        .filter(Boolean)
+        .join(", "),
+    );
+    return button;
+  }
+
+  function matchesFilter({ thread }) {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "checks") return warningFor(thread) !== "";
+    return thread.state === "live";
+  }
+
+  function renderList() {
+    // Keep conversation numbers stable across filters and pages.
+    filteredThreads = visibleSource()
+      .threads.map((thread, sourceIndex) => ({ thread, sourceIndex }))
+      .filter(matchesFilter);
+    all("#filters button").forEach((button) => press(button, button.dataset.filter === currentFilter));
+    const count = filteredThreads.length;
+    byId("count").textContent = format(count);
+    const start = page * pageSize;
+    const nodes = filteredThreads
+      .slice(start, start + pageSize)
+      .map((row, index) => threadButton(row, start + index));
+    if (!nodes.length) nodes.push(tag("p", "empty", emptyMessages[currentFilter]));
+    byId("threads").replaceChildren(...nodes);
+    byId("pager").hidden = count <= pageSize;
+    byId("page-count").textContent = page + 1 + " / " + Math.max(1, Math.ceil(count / pageSize));
+    byId("prev").disabled = page === 0;
+    byId("next").disabled = start + pageSize >= count;
+  }
+
+  function changePage(nextPage) {
+    page = nextPage;
+    renderList();
+    byId("threads").firstElementChild.focus();
+  }
+
+  function renderChart() {
+    const counts = visibleSource().activity.slice(-hours);
+    const sum = total(counts);
+    const peak = Math.max(0, ...counts);
+    const chart = byId("chart");
+    all("#ranges button").forEach((button) => press(button, Number(button.dataset.hours) === hours));
+    byId("volume").textContent = format(sum);
+    byId("unit").textContent = (sum > 1 ? "actions" : "action") + " sur " + hours + " h";
+    byId("oldest").textContent = "−" + hours + " h";
+    byId("middle").textContent = "−" + hours / 2 + " h";
+
+    let selectedBar = counts.lastIndexOf(peak);
+    function interval(index) {
+      const start = hours - index;
+      return start === 1 ? "Dernière heure" : "De −" + start + " h à −" + (start - 1) + " h";
+    }
+
+    // Hover previews a bar without moving the keyboard selection.
+    function preview(index) {
+      bars.forEach((bar, i) => bar.classList.toggle("highlight", i === index));
+      const isPeak = counts[index] === peak && peak > 0;
+      byId("interval").textContent = (isPeak ? "Pic · " : "") + interval(index);
+      byId("amount").textContent = label(counts[index], "action", "actions");
+    }
+
+    function selectBar(index) {
+      selectedBar = index;
+      bars.forEach((bar, i) => {
+        bar.tabIndex = i === index ? 0 : -1;
+        press(bar, i === index);
+      });
+      preview(index);
+    }
+
+    const bars = counts.map((count, index) => {
+      const bar = tag("button", "bar");
+      bar.setAttribute("aria-label", interval(index) + ", " + label(count, "action", "actions"));
+      const fill = tag("span");
+      fill.style.height = (peak > 0 ? (100 * count) / peak : 0) + "%";
+      fill.className = count === 0 ? "zero" : "";
+      bar.append(fill);
+      bar.onmouseenter = () => preview(index);
+      bar.onfocus = () => selectBar(index);
+      bar.onclick = () => selectBar(index);
+      bar.onkeydown = (event) => {
+        const nextIndex = {
+          ArrowLeft: Math.max(index - 1, 0),
+          ArrowRight: Math.min(index + 1, counts.length - 1),
+          Home: 0,
+          End: counts.length - 1,
+        }[event.key];
+        if (typeof nextIndex === "number") {
+          event.preventDefault();
+          bars[nextIndex].focus();
+        }
+      };
+      return bar;
+    });
+    chart.replaceChildren(...bars);
+    chart.onmouseleave = () => preview(selectedBar);
+    selectBar(selectedBar);
+  }
+
+  function render() {
+    byId("devices").hidden = !!imported;
+    byId("reset-import").hidden = !imported;
+    demo.devices.forEach((item) => press(byId(item.id), item === device));
+    const offline = !imported && !device.active;
+    byId("pause").hidden = offline;
+    press(byId("pause"), masked);
+    byId("pause").replaceChildren(icon(masked ? "Eye" : "EyeOff"), masked ? "Afficher" : "Masquer");
+    const status = imported
+      ? "Relevé local · Instantané"
+      : offline
+        ? "Démonstration · Portable hors ligne"
+        : "Démonstration · Données fictives";
+    byId("source-name").textContent = status;
+    byId("content").hidden = offline || masked;
+    byId("rest").hidden = !offline && !masked;
+    byId("rest-icon").replaceChildren(icon(offline ? "MonitorOff" : "EyeOff"));
+    byId("rest-title").textContent = offline ? "Portable hors ligne" : "Tableau masqué";
+    byId("rest-note").textContent = offline
+      ? "Cet appareil de démonstration n’a pas de relevé disponible."
+      : "Les valeurs restent en mémoire sur cet appareil.";
+    byId("resume").textContent = offline ? "Voir le PC bureau" : "Afficher le tableau";
+    if (offline || masked) {
+      announce(byId("rest-title").textContent);
+      return;
+    }
+
+    const { threads, activity } = visibleSource();
+    byId("metric-live").textContent = format(threads.filter((thread) => thread.state === "live").length);
+    byId("metric-agents").textContent = format(total(threads.map((thread) => thread.agents)));
+    byId("metric-checks").textContent = format(threads.filter(warningFor).length);
+    byId("metric-actions").textContent = format(total(activity));
+    byId("security-message").textContent = imported
+      ? "Ce relevé reste dans la mémoire de cet onglet. Revenez à la démo pour le retirer."
+      : "Les données de la démo sont fictives. Aucun relevé n’est envoyé automatiquement.";
+    renderList();
+    renderChart();
+    announce(status);
+  }
+
+  function changeSource(nextDevice, data = null) {
+    ++fileJob;
+    device = nextDevice;
+    imported = data;
+    masked = false;
+    hours = 24;
+    currentFilter = "all";
+    page = 0;
+    clearDetails();
+    render();
+  }
+
+  function openImport(help = false) {
+    byId("import-error").hidden = true;
+    byId("how").open = help;
+    byId("import-dialog").showModal();
+    if (help) byId("how").querySelector("summary").focus();
+  }
+
+  async function loadFile(file) {
+    if (!file) return;
+    // Ignore reads that finish after a new selection, a source change or a dialog close.
+    const job = ++fileJob;
+    const error = byId("import-error");
+    error.hidden = true;
+    try {
+      if (file.size > maxFileBytes) throw Error("size");
+      const data = JSON.parse(await file.text());
+      if (job !== fileJob || !byId("import-dialog").open) return;
+      if (!isValidSummary(data)) throw Error("format");
+      byId("import-dialog").close();
+      changeSource(demo.devices[0], data);
+    } catch (e) {
+      if (job !== fileJob) return;
+      error.hidden = false;
+      error.textContent =
+        e.message === "size"
+          ? "Le fichier dépasse la limite de 256 Kio."
+          : "Fichier refusé. Sélectionnez un relevé Suivi Codex version 1 sans champ supplémentaire.";
+    }
+  }
+
+  byId("theme").onclick = () => {
+    const light = document.documentElement.dataset.theme === "dark";
+    document.documentElement.dataset.theme = light ? "light" : "dark";
+    byId("theme").replaceChildren(icon(light ? "Moon" : "Sun"));
+    byId("theme").setAttribute("aria-label", "Passer au thème " + (light ? "sombre" : "clair"));
+  };
+  demo.devices.forEach((item) => {
+    byId(item.id).onclick = () => changeSource(item);
+  });
+  byId("pause").onclick = () => {
+    masked = !masked;
+    render();
+  };
+  byId("resume").onclick = () => {
+    if (!device.active) changeSource(demo.devices[0]);
+    else {
+      masked = false;
+      render();
+    }
+    byId("pause").focus();
+  };
+  byId("privacy").onclick = byId("data-details").onclick = () => byId("privacy-dialog").showModal();
+  byId("open-import").onclick = () => openImport();
+  byId("guide").onclick = () => openImport(true);
+  byId("detail-prev").onclick = () => showDetails(selectedIndex - 1);
+  byId("detail-next").onclick = () => showDetails(selectedIndex + 1);
+  byId("detail-dialog").onclose = clearDetails;
+  byId("prev").onclick = () => changePage(page - 1);
+  byId("next").onclick = () => changePage(page + 1);
+
+  all("#filters button").forEach((button) => {
+    button.onclick = () => {
+      currentFilter = button.dataset.filter;
+      page = 0;
+      renderList();
+      announce(label(filteredThreads.length, "conversation", "conversations"));
+    };
+  });
+  all("#ranges button").forEach((button) => {
+    button.onclick = () => {
+      hours = Number(button.dataset.hours);
+      renderChart();
+      announce(byId("volume").textContent + " " + byId("unit").textContent);
+    };
+  });
+  all("[data-close]").forEach((button) => {
+    button.onclick = () => button.closest("dialog").close();
+  });
+
+  byId("reset-import").onclick = () => {
+    changeSource(demo.devices[0]);
+    byId("desktop").focus();
+  };
+  byId("choose").onclick = () => byId("upload").click();
+  byId("upload").onchange = (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    loadFile(file);
+  };
+  const zone = byId("drop-zone");
+  byId("import-dialog").onclose = () => {
+    ++fileJob;
+    zone.classList.remove("drag");
+  };
+  document.addEventListener("dragover", (e) => e.preventDefault());
+  document.addEventListener("drop", (e) => e.preventDefault());
+  zone.ondragover = (e) => {
+    e.preventDefault();
+    zone.classList.add("drag");
+  };
+  zone.ondragleave = () => zone.classList.remove("drag");
+  zone.ondrop = (e) => {
+    e.preventDefault();
+    zone.classList.remove("drag");
+    loadFile(e.dataTransfer.files[0]);
+  };
+  byId("example").onclick = () => {
+    const { threads, activity } = demo.devices[0];
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify({ version: 1, threads, activity }, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    const a = tag("a");
+    a.href = url;
+    a.download = "exemple.suivi.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  // Clear imports before the browser caches the page for history navigation.
+  window.addEventListener("pagehide", () => {
+    ++fileJob;
+    all("dialog[open]").forEach((dialog) => dialog.close());
+    if (imported) changeSource(demo.devices[0]);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
